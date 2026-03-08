@@ -22,7 +22,7 @@
 /* Music Toggle Button */
 .music-toggle {
   position: fixed;
-  bottom: 1rem;
+  bottom: 5rem;
   right: 1rem;
   z-index: 100;
   width: 56px;
