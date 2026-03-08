@@ -1,0 +1,151 @@
+{
+  "project_name": "Luxury Sangjit Digital Invitation",
+  "app_type": "landing_page",
+  "theme_strategy": "light",
+  "design_philosophy": {
+    "aesthetic": "Modern Oriental Minimalism",
+    "core_values": ["Elegant", "Cultural", "Luxurious", "Clean"],
+    "principles": [
+      "White Space is Luxury: Do not clutter. Let the red and gold breathe.",
+      "Typography is Art: Use high-contrast serif headings.",
+      "Motion is Emotion: Slow, floating, revealing animations.",
+      "Mobile First: The experience must be perfect on a 375px wide screen."
+    ]
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Playfair Display, serif",
+      "usage": "Hero titles, Section headers, Couple names",
+      "classes": "font-serif tracking-tight"
+    },
+    "body": {
+      "font_family": "Lato, sans-serif",
+      "usage": "Paragraphs, details, timelines",
+      "classes": "font-sans leading-relaxed"
+    },
+    "accents": {
+      "font_family": "Cinzel, serif",
+      "usage": "Dates, Countdown labels, 'The Wedding of'",
+      "classes": "font-serif uppercase tracking-widest"
+    },
+    "scale": {
+      "h1": "text-5xl md:text-7xl",
+      "h2": "text-3xl md:text-5xl",
+      "h3": "text-2xl md:text-3xl",
+      "body": "text-base md:text-lg",
+      "small": "text-sm tracking-wider"
+    }
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "name": "Deep Imperial Red",
+        "hex": "#8B0000",
+        "tailwind": "bg-[#8B0000] text-[#8B0000]"
+      },
+      "secondary": {
+        "name": "Champagne Gold",
+        "hex": "#D4AF37",
+        "tailwind": "bg-[#D4AF37] text-[#D4AF37] border-[#D4AF37]"
+      },
+      "background": {
+        "name": "Soft Cream",
+        "hex": "#FCFAF2",
+        "tailwind": "bg-[#FCFAF2]"
+      },
+      "text": {
+        "primary": "#2D2D2D",
+        "secondary": "#5A5A5A",
+        "light": "#FCFAF2"
+      }
+    },
+    "gradients": {
+      "gold_shimmer": "linear-gradient(45deg, #D4AF37, #F2E3BC, #D4AF37)"
+    }
+  },
+  "layout": {
+    "grid_system": "Use Tailwind grid. Mobile: grid-cols-1. Desktop: grid-cols-12.",
+    "spacing": {
+      "section_padding": "py-20 md:py-32",
+      "container_padding": "px-6 md:px-12",
+      "element_gap": "gap-8"
+    },
+    "container_width": "max-w-4xl mx-auto"
+  },
+  "components": {
+    "FloatingPetals": {
+      "type": "Custom Canvas",
+      "description": "Background animation of falling gold/red petals. Must be non-intrusive.",
+      "z_index": "z-0",
+      "props": {
+        "count": 30,
+        "colors": ["#8B0000", "#D4AF37"]
+      }
+    },
+    "MusicPlayer": {
+      "type": "Fixed Widget",
+      "position": "bottom-4 right-4 md:bottom-8 md:right-8",
+      "icon": "Vinyl record or Music Note (Gold)",
+      "behavior": "Auto-play on 'Open' click. Toggle spin animation on play."
+    },
+    "CountdownTimer": {
+      "style": "Minimalist",
+      "font": "Serif numbers, Sans labels",
+      "layout": "Flex row with vertical separators or simple grid"
+    },
+    "ScrollReveal": {
+      "library": "framer-motion",
+      "effect": "Fade up + slight zoom. opacity: 0, y: 50 -> opacity: 1, y: 0",
+      "usage": "Wrap all major sections"
+    },
+    "Timeline": {
+      "style": "Vertical Line",
+      "line_color": "Gold (#D4AF37)",
+      "node_style": "Hollow gold circle or Double Happiness icon"
+    },
+    "Gallery": {
+      "style": "Masonry",
+      "columns": "2 (mobile) to 3 (desktop)",
+      "gap": "gap-4",
+      "effect": "Parallax on scroll (images move at different speeds)"
+    }
+  },
+  "assets": {
+    "logo_url": "https://customer-assets.emergentagent.com/job_orient-celebrate/artifacts/lv5o6nlj_Knots%20png.png",
+    "images": {
+      "hero_background": "https://images.unsplash.com/photo-1736607617820-0fc0c243f7cd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHw0fHxjaGluZXNlJTIwd2VkZGluZyUyMGRvdWJsZSUyMGhhcHBpbmVzcyUyMHN5bWJvbCUyMGdvbGQlMjByZWR8ZW58MHx8fHwxNzcyOTQwNzIyfDA&ixlib=rb-4.1.0&q=85",
+      "double_happiness_symbol": "https://images.unsplash.com/photo-1631359062396-9356c6fc97e8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwxfHxjaGluZXNlJTIwd2VkZGluZyUyMGRvdWJsZSUyMGhhcHBpbmVzcyUyMHN5bWJvbCUyMGdvbGQlMjByZWR8ZW58MHx8fHwxNzcyOTQwNzIyfDA&ixlib=rb-4.1.0&q=85",
+      "couple_groom": "https://images.unsplash.com/photo-1612013911628-5fc53c51341d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHwxfHxhc2lhbiUyMHdlZGRpbmclMjBjb3VwbGUlMjByb21hbnRpYyUyMHBvcnRyYWl0JTIwbWluaW1hbGlzdHxlbnwwfHx8fDE3NzI5NDA3MjR8MA&ixlib=rb-4.1.0&q=85",
+      "couple_bride": "https://images.unsplash.com/photo-1596744744451-5bf15b283026?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHw0fHxhc2lhbiUyMHdlZGRpbmclMjBjb3VwbGUlMjByb21hbnRpYyUyMHBvcnRyYWl0JTIwbWluaW1hbGlzdHxlbnwwfHx8fDE3NzI5NDA3MjR8MA&ixlib=rb-4.1.0&q=85",
+      "tea_ceremony": "https://images.unsplash.com/photo-1610335973752-246454a01c24?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwxfHxjaGluZXNlJTIwdGVhJTIwY2VyZW1vbnklMjBzZXQlMjBwb3JjZWxhaW4lMjByZWQlMjBnb2xkfGVufDB8fHx8MTc3Mjk0MDcyNXww&ixlib=rb-4.1.0&q=85",
+      "venue": "https://images.unsplash.com/photo-1616059214795-96778fb58dae?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBob3RlbCUyMGJhbGxyb29tJTIwamFrYXJ0YSUyMGludGVyaW9yfGVufDB8fHx8MTc3Mjk0MDcyNnww&ixlib=rb-4.1.0&q=85",
+      "gallery": [
+        "https://images.unsplash.com/photo-1768900045998-b40abc275c15?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHwzfHxhc2lhbiUyMHdlZGRpbmclMjBjb3VwbGUlMjByb21hbnRpYyUyMHBvcnRyYWl0JTIwbWluaW1hbGlzdHxlbnwwfHx8fDE3NzI5NDA3MjR8MA&ixlib=rb-4.1.0&q=85",
+        "https://images.unsplash.com/photo-1572838503179-886b8fc2153d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHwyfHxhc2lhbiUyMHdlZGRpbmclMjBjb3VwbGUlMjByb21hbnRpYyUyMHBvcnRyYWl0JTIwbWluaW1hbGlzdHxlbnwwfHx8fDE3NzI5NDA3MjR8MA&ixlib=rb-4.1.0&q=85",
+        "https://images.unsplash.com/photo-1607117882318-31615fb02667?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHw0fHxjaGluZXNlJTIwdGVhJTIwY2VyZW1vbnklMjBzZXQlMjBwb3JjZWxhaW4lMjByZWQlMjBnb2xkfGVufDB8fHx8MTc3Mjk0MDcyNXww&ixlib=rb-4.1.0&q=85",
+        "https://images.unsplash.com/photo-1679452233805-63d3d707fac4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwzfHxjaGluZXNlJTIwd2VkZGluZyUyMGRvdWJsZSUyMGhhcHBpbmVzcyUyMHN5bWJvbCUyMGdvbGQlMjByZWR8ZW58MHx8fHwxNzcyOTQwNzIyfDA&ixlib=rb-4.1.0&q=85"
+      ]
+    },
+    "icons": "Use Lucide React (Heart, MapPin, Music, Calendar, Clock, Gift). Use Phosphor Icons if more weight is needed."
+  },
+  "instructions_to_main_agent": [
+    "Install 'framer-motion' and 'react-use' (for audio toggle).",
+    "Create a 'components/ui/section.tsx' wrapper that handles the ScrollReveal automatically.",
+    "Implement the 'FloatingPetals' as a background Canvas layer in the App root or Main Page wrapper.",
+    "Ensure the 'Open' button in the Intro triggers the music play (Audio object).",
+    "The Countdown timer should target a fixed future date (e.g., 2 weeks from now).",
+    "Map link should open Google Maps with a query for 'Hotel Mulia Senayan, Jakarta' (example luxury hotel).",
+    "Footer must be minimal: Logo + 'Built with Love' + Copyright.",
+    "Do not use gradients for the background. Use the solid Soft Cream color (#FCFAF2) to maintain the clean, paper-like aesthetic.",
+    "Buttons: Use Ghost or Outline styles for secondary actions. Primary action (Open) should be Solid Red or Gold."
+  ],
+  "universal_guidelines": [
+    "You tend to converge toward generic outputs. Avoid this.",
+    "Don't make generic centered layouts. Use asymmetry where appropriate.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur) for the Music Toggle and Nav.",
+    "Every interaction needs micro-animations - hover states, transitions.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "All interactive elements MUST include data-testid attribute."
+  ]
+}
