@@ -33,20 +33,18 @@ const timelineEvents = [
 ];
 
 const TimelineItem = ({ event, index, isLast }) => {
-  const isEven = index % 2 === 0;
-  
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="relative flex items-start gap-6 md:gap-8"
+      className="relative flex items-start gap-4 sm:gap-6 md:gap-8"
       data-testid={`timeline-item-${event.id}`}
     >
       {/* Time - Hidden on mobile, shown on desktop left */}
-      <div className="hidden md:block w-24 text-right flex-shrink-0">
-        <span className="font-serif-heading text-2xl text-[#8B0000]">
+      <div className="hidden md:block w-20 lg:w-24 text-right flex-shrink-0">
+        <span className="font-serif-heading text-xl lg:text-2xl text-[#8B0000]">
           {event.time}
         </span>
       </div>
@@ -54,27 +52,27 @@ const TimelineItem = ({ event, index, isLast }) => {
       {/* Center Line & Node */}
       <div className="relative flex flex-col items-center flex-shrink-0">
         {/* Node */}
-        <div className="w-12 h-12 rounded-full border-2 border-[#D4AF37] bg-[#FCFAF2] flex items-center justify-center z-10">
-          <event.icon className="w-5 h-5 text-[#8B0000]" />
+        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-[#D4AF37] bg-[#FCFAF2] flex items-center justify-center z-10">
+          <event.icon className="w-4 h-4 sm:w-5 sm:h-5 text-[#8B0000]" />
         </div>
         
         {/* Line */}
         {!isLast && (
-          <div className="w-px h-full min-h-[100px] bg-gradient-to-b from-[#D4AF37] to-transparent absolute top-12" />
+          <div className="w-px h-full min-h-[80px] sm:min-h-[100px] bg-gradient-to-b from-[#D4AF37] to-transparent absolute top-10 sm:top-12" />
         )}
       </div>
 
       {/* Content */}
-      <div className="flex-1 pb-12 md:pb-16">
+      <div className="flex-1 pb-8 sm:pb-12 md:pb-16">
         {/* Time - Mobile only */}
-        <span className="md:hidden font-serif-heading text-lg text-[#D4AF37] mb-1 block">
+        <span className="md:hidden font-serif-heading text-base sm:text-lg text-[#D4AF37] mb-0.5 sm:mb-1 block">
           {event.time}
         </span>
         
-        <h4 className="font-serif-heading text-xl md:text-2xl text-[#8B0000] mb-2">
+        <h4 className="font-serif-heading text-lg sm:text-xl md:text-2xl text-[#8B0000] mb-1 sm:mb-2">
           {event.title}
         </h4>
-        <p className="font-sans text-sm md:text-base text-[#5A5A5A] leading-relaxed max-w-md">
+        <p className="font-sans text-xs sm:text-sm md:text-base text-[#5A5A5A] leading-relaxed max-w-md">
           {event.description}
         </p>
       </div>
@@ -85,7 +83,7 @@ const TimelineItem = ({ event, index, isLast }) => {
 const Timeline = () => {
   return (
     <section 
-      className="section-wrapper py-20 md:py-32 px-6 bg-white/50"
+      className="section-wrapper py-16 sm:py-20 md:py-32 px-4 sm:px-6 bg-white/50"
       data-testid="timeline-section"
     >
       <div className="max-w-3xl mx-auto">
@@ -95,21 +93,21 @@ const Timeline = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-16"
         >
-          <p className="font-serif-accent text-xs tracking-[0.3em] text-[#D4AF37] uppercase mb-4">
+          <p className="font-serif-accent text-[10px] sm:text-xs tracking-[0.2em] sm:tracking-[0.3em] text-[#D4AF37] uppercase mb-3 sm:mb-4">
             Ceremony
           </p>
-          <h2 className="font-serif-heading text-3xl md:text-5xl text-[#8B0000] mb-4">
+          <h2 className="font-serif-heading text-2xl sm:text-3xl md:text-5xl text-[#8B0000] mb-3 sm:mb-4">
             Sangjit Timeline
           </h2>
-          <p className="font-sans text-[#5A5A5A] max-w-md mx-auto">
+          <p className="font-sans text-xs sm:text-sm text-[#5A5A5A] max-w-md mx-auto px-4">
             The traditional Chinese-Indonesian engagement ceremony, a beautiful union of two families
           </p>
         </motion.div>
 
         {/* Timeline */}
-        <div className="relative">
+        <div className="relative pl-2 sm:pl-0">
           {timelineEvents.map((event, index) => (
             <TimelineItem
               key={event.id}

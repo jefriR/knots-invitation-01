@@ -145,19 +145,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: 0.5rem;
 }
 
 .countdown-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 60px;
+  min-width: 40px;
 }
 
 .countdown-number {
   font-family: 'Playfair Display', serif;
-  font-size: 2.5rem;
+  font-size: 1.75rem;
   font-weight: 500;
   color: var(--imperial-red);
   line-height: 1;
@@ -165,27 +165,55 @@
 
 .countdown-label {
   font-family: 'Cinzel', serif;
-  font-size: 0.65rem;
+  font-size: 0.5rem;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.1em;
   color: var(--text-secondary);
-  margin-top: 0.5rem;
+  margin-top: 0.35rem;
 }
 
 .countdown-separator {
   font-family: 'Playfair Display', serif;
-  font-size: 2rem;
+  font-size: 1.5rem;
   color: var(--champagne-gold);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+  .countdown-container {
+    gap: 0.75rem;
+  }
+  
+  .countdown-item {
+    min-width: 60px;
+  }
+  
+  .countdown-number {
+    font-size: 2.5rem;
+  }
+  
+  .countdown-label {
+    font-size: 0.6rem;
+    margin-top: 0.5rem;
+  }
+  
+  .countdown-separator {
+    font-size: 2rem;
+    margin-bottom: 1.25rem;
+  }
 }
 
 @media (min-width: 768px) {
-  .countdown-number {
-    font-size: 4rem;
+  .countdown-container {
+    gap: 1rem;
   }
   
   .countdown-item {
     min-width: 100px;
+  }
+  
+  .countdown-number {
+    font-size: 4rem;
   }
   
   .countdown-label {
@@ -194,6 +222,7 @@
   
   .countdown-separator {
     font-size: 3rem;
+    margin-bottom: 1.5rem;
   }
 }
 
@@ -244,10 +273,10 @@
 /* Open Button Styles */
 .open-button {
   position: relative;
-  padding: 1rem 3rem;
+  padding: 0.75rem 2rem;
   font-family: 'Cinzel', serif;
-  font-size: 0.875rem;
-  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   background: transparent;
   color: var(--imperial-red);
@@ -255,6 +284,14 @@
   cursor: pointer;
   overflow: hidden;
   transition: all 0.4s ease;
+}
+
+@media (min-width: 640px) {
+  .open-button {
+    padding: 1rem 3rem;
+    font-size: 0.875rem;
+    letter-spacing: 0.2em;
+  }
 }
 
 .open-button::before {
@@ -287,11 +324,19 @@
 }
 
 .couple-image {
-  width: 180px;
-  height: 180px;
+  width: 140px;
+  height: 140px;
   object-fit: cover;
-  border: 4px solid var(--champagne-gold);
+  border: 3px solid var(--champagne-gold);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+@media (min-width: 640px) {
+  .couple-image {
+    width: 180px;
+    height: 180px;
+    border: 4px solid var(--champagne-gold);
+  }
 }
 
 @media (min-width: 768px) {

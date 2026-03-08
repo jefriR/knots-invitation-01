@@ -3,17 +3,40 @@ import { Music, Music2 } from 'lucide-react';
 
 const MusicPlayer = forwardRef(({ autoPlay = false }, ref) => {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
   const audioRef = useRef(null);
 
-  // Free Chinese traditional instrumental music (royalty-free)
-  const musicUrl = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
+  // Chinese Bamboo Flute & Guzheng Instrumental (royalty-free from Internet Archive)
+  const musicUrl = 'https://ia800605.us.archive.org/8/items/traditional-chinese-music-collection/01%20-%20High%20Mountains%20and%20Flowing%20Water.mp3';
 
   useEffect(() => {
     audioRef.current = new Audio(musicUrl);
     audioRef.current.loop = true;
-    audioRef.current.volume = 0.3;
+    audioRef.current.volume = 0.25;
+    
+    audioRef.current.addEventListener('canplaythrough', () => {
+      setIsLoaded(true);
+    });
+
+    // Try to auto-play on first load
+    const attemptAutoPlay = () => {
+      if (audioRef.current) {
+        audioRef.current.play()
+          .then(() => {
+            setIsPlaying(true);
+          })
+          .catch(() => {
+            // Autoplay was blocked, user will need to click
+            setIsPlaying(false);
+          });
+      }
+    };
+
+    // Attempt autoplay after a short delay
+    const timer = setTimeout(attemptAutoPlay, 500);
 
     return () => {
+      clearTimeout(timer);
       if (audioRef.current) {
         audioRef.current.pause();
         audioRef.current = null;
@@ -22,20 +45,12 @@ const MusicPlayer = forwardRef(({ autoPlay = false }, ref) => {
   }, []);
 
   useEffect(() => {
-    if (autoPlay && audioRef.current) {
-      const playPromise = audioRef.current.play();
-      if (playPromise !== undefined) {
-        playPromise
-          .then(() => {
-            setIsPlaying(true);
-          })
-          .catch(() => {
-            // Autoplay was prevented, user needs to interact
-            setIsPlaying(false);
-          });
-      }
+    if (autoPlay && audioRef.current && isLoaded) {
+      audioRef.current.play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
     }
-  }, [autoPlay]);
+  }, [autoPlay, isLoaded]);
 
   useImperativeHandle(ref, () => ({
     play: () => {
